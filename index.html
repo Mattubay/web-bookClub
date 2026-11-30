@@ -4,66 +4,133 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zurich Book Club</title>
+  <meta name="description" content="A friendly book club meeting monthly in Zurich. Fiction, non-fiction, classics and new releases, in English or German.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Header with site name and navigation -->
-  <header>
-    <h1>📚 Zurich Book Club</h1>
-    <nav>
+  <!-- Navigation bar: transparent over the hero, solid once you scroll -->
+  <header class="site-nav" id="site-nav">
+    <a href="#top" class="brand">Zurich Book Club</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links">
       <a href="#about">About</a>
-      <a href="#current">Current Book</a>
+      <a href="#current">This Month</a>
       <a href="#meetings">Meetings</a>
-      <a href="#join">Join</a>
+      <a href="#books">Book List</a>
+      <a href="#join" class="nav-cta">Join</a>
     </nav>
   </header>
 
+  <!-- Hero: full-screen photo of the Limmat at night -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <p class="eyebrow">Books · Conversation · Zürich</p>
+      <h1>Zurich Book Club</h1>
+      <p class="tagline">Inspiring or infuriating, amusing or annoying: let's talk about it.</p>
+      <div class="hero-buttons">
+        <a href="#meetings" class="btn btn-primary">Next meeting</a>
+        <a href="#books" class="btn btn-ghost">Browse the book list</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down"></a>
+  </section>
+
   <main>
-    <!-- About section -->
-    <section id="about">
-      <h2>About Us</h2>
-      <p>
-        We are a friendly group of readers who meet once a month in Zurich to talk
-        about books over coffee (or a glass of wine). Fiction, non-fiction, classics
-        and new releases: everyone is welcome, in English or German.
-      </p>
+    <!-- About -->
+    <section id="about" class="split reveal">
+      <div class="split-text">
+        <p class="section-label">What we're about</p>
+        <h2>The last book you read?</h2>
+        <p class="lead">
+          Was it inspiring or infuriating, amusing or annoying, educational or
+          confrontational? Our book club is an opportunity to let it all out!
+        </p>
+        <p>
+          We are a friendly group of readers who meet once a month in Zurich to talk
+          about books over coffee (or a glass of wine). Fiction, non-fiction, classics
+          and new releases: everyone is welcome, in English or German.
+        </p>
+      </div>
+      <figure class="split-image">
+        <img src="images/reading.jpg" alt="A round library with curved shelves full of books" loading="lazy">
+        <figcaption>Photo by Olenka Sergienko on Pexels</figcaption>
+      </figure>
     </section>
 
-    <!-- Current book section -->
-    <section id="current">
-      <h2>This Month's Book</h2>
-      <div class="book-card">
-        <h3>The Magic Mountain</h3>
-        <p class="author">by Thomas Mann</p>
-        <p>
-          A young man visits a sanatorium in the Swiss Alps for three weeks and
-          stays for seven years. A fitting read for a Swiss winter.
-        </p>
+    <!-- Current book -->
+    <section id="current" class="reveal">
+      <p class="section-label center">This month's book</p>
+      <div class="feature-book">
+        <div class="cover" aria-hidden="true">
+          <span class="cover-title">The Magic Mountain</span>
+          <span class="cover-author">Thomas Mann</span>
+        </div>
+        <div class="feature-text">
+          <h2>The Magic Mountain</h2>
+          <p class="author">by Thomas Mann</p>
+          <p>
+            A young man visits a sanatorium in the Swiss Alps for three weeks and
+            stays for seven years. A fitting read for a Swiss winter.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Upcoming meetings, filled in by script.js -->
-    <section id="meetings">
-      <h2>Upcoming Meetings</h2>
-      <p id="countdown"></p>
-      <ul id="meeting-list"></ul>
+    <!-- Meetings, filled in by script.js -->
+    <section id="meetings" class="reveal">
+      <p class="section-label center">Upcoming meetings</p>
+      <h2 class="center">Save the date</h2>
+      <p id="countdown" class="countdown"></p>
+      <ul id="meeting-list" class="meeting-list"></ul>
+    </section>
+  </main>
+
+  <!-- Quote banner -->
+  <section class="quote-banner">
+    <blockquote class="reveal">
+      <p>“You know you've read a good book when you turn the last page and feel a little as if you have lost a friend.”</p>
+      <cite>Paul Sweeney</cite>
+    </blockquote>
+  </section>
+
+  <main>
+    <!-- Suggested books, filled in by script.js -->
+    <section id="books" class="reveal">
+      <p class="section-label center">Book list</p>
+      <h2 class="center">Suggested books</h2>
+      <p class="center intro">
+        A book needs <strong>four votes</strong> to be chosen. Suggestions not picked
+        within a year are retired, so help us keep the list fresh!
+      </p>
+      <div id="book-grid" class="book-grid"></div>
     </section>
 
-    <!-- Sign-up form, handled by script.js -->
-    <section id="join">
-      <h2>Join the Club</h2>
+    <!-- Join -->
+    <section id="join" class="join reveal">
+      <h2>Start reading today.</h2>
+      <p>Leave your details and we'll email you before the next meeting.</p>
       <form id="join-form">
         <input type="text" id="name" placeholder="Your name" required>
         <input type="email" id="email" placeholder="Your email" required>
-        <button type="submit">Sign me up</button>
+        <button type="submit" class="btn btn-primary">Sign me up</button>
       </form>
-      <p id="form-message"></p>
+      <p id="form-message" class="form-message"></p>
+      <p class="contact">
+        Suggestions or questions? Write to
+        <a href="mailto:zurichbookclub@gmail.com">zurichbookclub@gmail.com</a>
+      </p>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Zurich Book Club · Meeting near the Limmat</p>
+    <p class="footer-brand">Zurich Book Club</p>
+    <p>&copy; <span id="year"></span> · Meeting near the Limmat</p>
   </footer>
 
   <script src="script.js"></script>
