@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zurich Book Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header with site name and navigation -->
+  <header>
+    <h1>📚 Zurich Book Club</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#current">Current Book</a>
+      <a href="#meetings">Meetings</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- About section -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        We are a friendly group of readers who meet once a month in Zurich to talk
+        about books over coffee (or a glass of wine). Fiction, non-fiction, classics
+        and new releases: everyone is welcome, in English or German.
+      </p>
+    </section>
+
+    <!-- Current book section -->
+    <section id="current">
+      <h2>This Month's Book</h2>
+      <div class="book-card">
+        <h3>The Magic Mountain</h3>
+        <p class="author">by Thomas Mann</p>
+        <p>
+          A young man visits a sanatorium in the Swiss Alps for three weeks and
+          stays for seven years. A fitting read for a Swiss winter.
+        </p>
+      </div>
+    </section>
+
+    <!-- Upcoming meetings, filled in by script.js -->
+    <section id="meetings">
+      <h2>Upcoming Meetings</h2>
+      <p id="countdown"></p>
+      <ul id="meeting-list"></ul>
+    </section>
+
+    <!-- Sign-up form, handled by script.js -->
+    <section id="join">
+      <h2>Join the Club</h2>
+      <form id="join-form">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="email" id="email" placeholder="Your email" required>
+        <button type="submit">Sign me up</button>
+      </form>
+      <p id="form-message"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Zurich Book Club · Meeting near the Limmat</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

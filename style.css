@@ -1,0 +1,144 @@
+/* ---------- Colour palette (CSS variables) ---------- */
+:root {
+  --primary: #1f3a5f;     /* deep lake blue */
+  --accent: #c8553d;      /* warm red, like the Swiss flag */
+  --background: #f7f4ef;  /* paper-like off-white */
+  --text: #2b2b2b;
+  --card: #ffffff;
+}
+
+/* ---------- Base styles ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+header h1 {
+  margin: 0 0 1rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 0.75rem;
+  font-family: Arial, sans-serif;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Main content ---------- */
+main {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin: 2.5rem 0;
+}
+
+h2 {
+  color: var(--primary);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+}
+
+/* ---------- Book card ---------- */
+.book-card {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.book-card h3 {
+  margin: 0;
+}
+
+.author {
+  font-style: italic;
+  color: #666;
+  margin-top: 0.2rem;
+}
+
+/* ---------- Meetings list ---------- */
+#meeting-list {
+  list-style: none;
+  padding: 0;
+}
+
+#meeting-list li {
+  background: var(--card);
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+}
+
+#countdown {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* ---------- Form ---------- */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1 1 200px;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a8432f;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--primary);
+  color: white;
+  font-size: 0.9rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 500px) {
+  nav a {
+    display: block;
+    margin: 0.4rem 0;
+  }
+}
