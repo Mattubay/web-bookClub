@@ -117,7 +117,7 @@ const message = document.getElementById("form-message");
 form.addEventListener("submit", (event) => {
   event.preventDefault(); // stop the page from reloading
   const name = document.getElementById("name").value.trim();
-  message.textContent = `Thanks, ${name}! We'll email you before the next meeting.`;
+  message.textContent = `Thanks, ${name}! Unfortunately this site is not finalized. Please email us directly.`;
   form.reset();
 });
 
