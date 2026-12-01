@@ -7,22 +7,22 @@ const meetings = [
 ];
 
 // ---------- 2. Suggested books ----------
-// From the old WordPress book list. A book needs 4 votes to be chosen.
+// From the old WordPress book list. "goodreads" links straight to the book page. A book needs 4 votes to be chosen.
 const VOTES_NEEDED = 4;
 const books = [
-  { title: "Kim Jiyoung, Born 1982", author: "Cho Nam-Joo", pages: 176, suggested: "June 2020", votes: ["Martin", "Martin D.", "Nicole M."] },
-  { title: "10% Happier", author: "Dan Harris", pages: 256, suggested: "Sept 2020", votes: ["Nadine", "Richie"] },
-  { title: "Milkman", author: "Anna Burns", pages: 352, suggested: "Sept 2020", votes: ["Nadine", "Nela", "Nicole M."] },
-  { title: "Sapiens: A Brief History of Humankind", author: "Yuval Noah Harari", pages: 498, suggested: "Sept 2020", votes: ["Matthias", "Richie"] },
-  { title: "Shuggie Bain", author: "Douglas Stuart", pages: 430, suggested: "Sept 2020", votes: ["Nela", "Nicole M."] },
-  { title: "The Moon Is a Harsh Mistress", author: "Robert A. Heinlein", pages: 288, suggested: "Oct 2020", votes: ["Martin D.", "Uli"] },
-  { title: "The Midnight Library", author: "Matt Haig", pages: 288, suggested: "Jan 2021", votes: ["Nela", "Richie"] },
-  { title: "Temporary", author: "Hilary Leichter", pages: 208, suggested: "Jan 2021", votes: ["Richie", "Nela"] },
-  { title: "The Unreality of Memory", author: "Elisa Gabbert", pages: 272, suggested: "Jan 2021", votes: ["Richie", "Nela"] },
-  { title: "Ulysses from Bagdad", author: "Eric-Emmanuel Schmitt", pages: 280, suggested: "Jan 2021", votes: ["Rayna", "Uli"] },
-  { title: "Anxious People", author: "Fredrik Backman", pages: 341, suggested: "Jan 2021", votes: ["Rayna"] },
-  { title: "Beijing Coma", author: "Ma Jian", pages: 586, suggested: "Feb 2021", votes: ["Rene"] },
-  { title: "x + y: A Mathematician's Manifesto for Rethinking Gender", author: "Eugenia Cheng", pages: 272, suggested: "Feb 2021", votes: ["Rene"] },
+  { title: "Kim Jiyoung, Born 1982", author: "Cho Nam-Joo", pages: 176, suggested: "June 2020", votes: ["Martin", "Martin D.", "Nicole M."], goodreads: "https://www.goodreads.com/book/show/46041199-kim-jiyoung-born-1982" },
+  { title: "10% Happier", author: "Dan Harris", pages: 256, suggested: "Sept 2020", votes: ["Nadine", "Richie"], goodreads: "https://www.goodreads.com/book/show/18505796-10-happier" },
+  { title: "Milkman", author: "Anna Burns", pages: 352, suggested: "Sept 2020", votes: ["Nadine", "Nela", "Nicole M."], goodreads: "https://www.goodreads.com/book/show/40106338-milkman" },
+  { title: "Sapiens: A Brief History of Humankind", author: "Yuval Noah Harari", pages: 498, suggested: "Sept 2020", votes: ["Matthias", "Richie"], goodreads: "https://www.goodreads.com/book/show/23692271-sapiens" },
+  { title: "Shuggie Bain", author: "Douglas Stuart", pages: 430, suggested: "Sept 2020", votes: ["Nela", "Nicole M."], goodreads: "https://www.goodreads.com/book/show/50684054-shuggie-bain" },
+  { title: "The Moon Is a Harsh Mistress", author: "Robert A. Heinlein", pages: 288, suggested: "Oct 2020", votes: ["Martin D.", "Uli"], goodreads: "https://www.goodreads.com/book/show/16690" },
+  { title: "The Midnight Library", author: "Matt Haig", pages: 288, suggested: "Jan 2021", votes: ["Nela", "Richie"], goodreads: "https://www.goodreads.com/book/show/54789601-the-midnight-library" },
+  { title: "Temporary", author: "Hilary Leichter", pages: 208, suggested: "Jan 2021", votes: ["Richie", "Nela"], goodreads: "https://www.goodreads.com/book/show/45011012-temporary" },
+  { title: "The Unreality of Memory", author: "Elisa Gabbert", pages: 272, suggested: "Jan 2021", votes: ["Richie", "Nela"], goodreads: "https://www.goodreads.com/book/show/51541459-the-unreality-of-memory" },
+  { title: "Ulysses from Bagdad", author: "Eric-Emmanuel Schmitt", pages: 280, suggested: "Jan 2021", votes: ["Rayna", "Uli"], goodreads: "https://www.goodreads.com/book/show/18689321-ulysse-from-bagdad" },
+  { title: "Anxious People", author: "Fredrik Backman", pages: 341, suggested: "Jan 2021", votes: ["Rayna"], goodreads: "https://www.goodreads.com/book/show/50272752-anxious-people" },
+  { title: "Beijing Coma", author: "Ma Jian", pages: 586, suggested: "Feb 2021", votes: ["Rene"], goodreads: "https://www.goodreads.com/book/show/23351543" },
+  { title: "x + y: A Mathematician's Manifesto for Rethinking Gender", author: "Eugenia Cheng", pages: 272, suggested: "Feb 2021", votes: ["Rene"], goodreads: "https://www.goodreads.com/book/show/53054836" },
 ];
 
 // Colours for the top edge of each book card, like book spines on a shelf
@@ -77,7 +77,7 @@ books.forEach((b, i) => {
 
   const h3 = document.createElement("h3");
   const link = document.createElement("a");
-  link.href = "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(b.title + " " + b.author);
+  link.href = b.goodreads;
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = b.title;
